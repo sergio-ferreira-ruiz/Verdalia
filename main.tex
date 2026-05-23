@@ -1,0 +1,1015 @@
+\documentclass[a4paper,12pt]{article} 
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb} 
+%\usepackage{palatino}
+
+\usepackage{graphicx} 
+\usepackage[hidelinks]{hyperref} %Para que aparezcan con colores las hiperreferencias hay que quitar la opción hidelinks
+\usepackage{wrapfig}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{eurosym}
+\usepackage{color}
+\usepackage{titling}
+\usepackage{lipsum}
+\usepackage{tocbibind} 
+\usepackage{newpxtext}
+
+\usepackage[backend=biber,style=numeric,giveninits=true]{biblatex} %Para gestionar la bibliografía en un archivo aparte
+\addbibresource{bibliografia.bib} %Archivo en el que está la bibliografía
+
+
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=4cm]{geometry}
+
+% Paquetes descargados por mí y su configuración
+
+\usepackage{caption} % Cargar el paquete caption
+\captionsetup{justification=centering} % Para centrar todos los captions
+
+
+\pagestyle{fancy}
+
+
+%%% Para las cabeceras
+\newcommand{\hsp}{\hspace{20pt}}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\headheight=50pt
+%%% 
+\newcommand{\vacio}{\phantom{relleno}}
+
+%%% Para que las ecuaciones se numeren
+%%% con el número de sección y el de ecuación.
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+
+% Color azul para algunos 
+% textos de la portada
+\definecolor{verdeportada}{HTML}{698C5A}
+
+%%%% Azul para textos de headings
+\definecolor{verdeinterior}{HTML}{2E5E1B}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Datos del proyecto %%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%TÍTULO
+%%% Escribirlo en minúsculas, el programa
+%%% lo pondrá en mayúsculas en la portada.
+\title{Verdalia}
+%%%%%%%%%%%%%%%%
+%%%%%% DIRECTOR DEL TRABAJO
+%%%%%%% Cambiar el nombre siguiente
+\newcommand{\director}{Óscar Hormigo López y Sergio Ferreira Ruiz}
+%%%%%%%%%%%%%%%
+
+\linespread{1.25}
+
+%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{titlepage} %%%%% Aquí no hay que tocar nada.
+	%%%% Las siguientes instrucciones generarán automáticamente
+	%%%% la portada de tu proyecto.
+	%%% Cambio de la estructura de esta página
+\newgeometry{left=0.6cm,top=1.3cm,bottom=1.2cm}
+
+\fbox{\parbox[c]{18.5cm}{
+\begin{center}
+\vspace{1.5cm}
+{\fontfamily{ppl}\fontsize{24}{6}\selectfont{IES Fernando Aguilar Quignon}}\\
+[1em]
+{\fontfamily{ppl}\fontsize{16}{5}\selectfont{C/ Conil de la Frontera, 3 (Cádiz, 11011)}}\\
+[1em]
+{\fontfamily{ppl}\fontsize{26}{5}\selectfont{Proyecto Intermodular}}\\
+[2.6cm]
+% Autor del trabajo de investigación
+\textcolor{verdeportada}{\fontfamily{ppl}\fontsize{16}{5}\selectfont{\theauthor}}\\
+[1cm]
+% Título del trabajo
+\textcolor{verdeportada}\\
+\includegraphics[width=9cm]{Verdalia_Logo.png}
+\\[4cm]
+{\fontfamily{ppl}\fontsize{16}{5}\selectfont{Proyecto realizado por}}\\
+[0.5cm]
+{\fontfamily{ppl}\fontsize{16}{5}\selectfont{\director}}\\
+[2.5cm]
+\end{center}
+}}
+ 
+\restoregeometry
+ %%%% Volvemos a la estructura de la página normal
+
+\end{titlepage}
+
+
+%%%Encabezamiento y pie de página
+%%% También se genera automáticamente
+%%% Mejor no tocarlo mucho.
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[R]{
+	\textcolor{verdeinterior}{\fontfamily{ppl}\fontsize{14}{4}\selectfont{\textbf{\thetitle}}}\\
+\textcolor{verdeportada}{\fontfamily{ppl}\fontsize{10}{3}\selectfont{\director}}\\
+{\fontfamily{ppl}\fontsize{10}{3}\selectfont{\theauthor}}}
+\fancyhead[L]{\vacio}
+
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{\footnotesize Proyecto Intermodular}
+\fancyfoot[C]{\vacio}
+\fancyfoot[R]{\footnotesize Página \thepage}
+
+\setlength\parindent{0pt}
+
+%%% Interlineado %%%
+
+\usepackage{parskip}
+\setlength{\parskip}{1em} % Cambia 1em por el espacio deseado
+
+% Poner que las secciones empiecen con 0
+\setcounter{section}{-1}
+
+% CÓDIGO Y LISTADOS
+\usepackage{listings}
+\usepackage{xcolor}
+
+% DEFINIR COLORES
+\definecolor{griscomentario}{HTML}{ADADAD}
+\definecolor{comillas}{HTML}{00D1C0}
+
+% CONFIGURACIÓN DE LISTINGS
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{verdeportada},
+    stringstyle=\color{verdeinterior},
+    commentstyle=\color{verdeinterior},
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    morekeywords={},
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+}
+
+\setlength{\skip\footins}{1.5cm}
+
+%%% Comienzo de documento %%%
+
+\begin{document}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\Large
+
+%\newpage
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%
+
+%\newpage
+
+%%% En esta página va el índice,
+%%% pero no hay que hacer nada porque 
+%%% se generará automáticamente.
+
+\tableofcontents
+
+\newpage
+
+\listoffigures
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%
+
+% 
+\section{Contexto del proyecto}
+La implantación de la Formación Profesional Dual en los centros educativos ha permitido que los ciclos formativos incorporen nuevas asignaturas y metodologías de trabajo, favoreciendo una mayor integración entre el aprendizaje académico y la experiencia profesional.
+
+Dentro de esta estructura, el Proyecto Intermodular se presenta como un módulo del segundo curso de los ciclos formativos de grado superior. Este módulo se desarrolla a lo largo del curso académico y tiene como finalidad el desarrollo de un proyecto que integre los contenidos y competencias trabajadas en las distintas asignaturas del ciclo.
+
+El objetivo principal del Proyecto Intermodular es fomentar la aplicación práctica de los conocimientos adquiridos, promoviendo la coordinación entre los distintos módulos, dando una visión global del perfil profesional. Además, permite desarrollar competencias transversales esenciales, como el trabajo en equipo, la planificación, la resolución de problemas y la comunicación profesional.
+
+
+\newpage
+
+
+% INTRODUCCIÓN
+\section{Verdalia}
+\subsection{Clasificación de la empresa}
+Verdalia es una empresa española dedicada a la producción, transformación y comercialización de productos agrícolas y ganaderos. Su actividad principal pertenece al sector primario, específicamente al ámbito agroganadero.
+
+La empresa se clasifica como una gran empresa, ya que cuenta con múltiples explotaciones distribuidas por diferentes comunidades autónomas, emplea a un elevado número de trabajadores y maneja un volumen considerable de producción anual.
+
+La forma jurídica de Verdalia es Sociedad Anónima (S.A.), dado que requiere una estructura financiera amplia, participación de diversos accionistas y capacidad de inversión para expandir su actividad productiva.
+
+Su modelo de negocio se basa en un enfoque B2B\footnote{\textbf{B2B} es un modelo de negocio que consiste en los servicios que una compañía entrega a otra con el objetivo de mejorar las ventas de los productos y bienes que ofrece. Es decir, una transacción comercial entre empresas.}, puesto que la mayor parte de la producción se comercializa a distribuidores, cadenas alimentarias y empresas procesadoras. No obstante, también mantiene una línea minoritaria de venta directa al consumidor final mediante acuerdos con tiendas especializadas y mercados locales.
+
+\subsection{Estructura organizativa}
+Verdalia cuenta con una estructura jerárquica y funcional que facilita la coordinación de sus explotaciones en todo el territorio nacional.
+\begin{itemize}
+    \item \textbf{Dirección General:} Responsable de la estrategia global, planificación y coordinación de todos los departamentos.
+    \item \textbf{Departamento de Producción:} Gestión de granjas, cuidado del ganado, producción y control de materias primas.
+    \item \textbf{Departamento de Logística:} Transporte, distribución y almacenamiento de productos entre las distintas instalaciones.
+    \item \textbf{Departamento de Calidad y Seguridad Alimentaria:} Control sanitario, trazabilidad de productos y cumplimiento normativo.
+    \item \textbf{Departamento de Administración y Finanzas:} Gestión contable, facturación, inversiones y relaciones con proveedores.
+    \item \textbf{Departamento de Recursos Humanos:} Contratación, formación, bienestar del personal y prevención de riesgos laborales.
+    \item \textbf{Departamento de Tecnología e Innovación:} Mantenimiento de sistemas, desarrollo de aplicaciones internas y soporte técnico.
+    \item \textbf{Departamento Comercial y Marketing:} Ventas, promoción de productos, atención a clientes y análisis de mercado.
+\end{itemize}
+
+\subsection{Necesidades demandadas}
+Debido al crecimiento de la empresa y al aumento del volumen de datos relacionados con el inventario (cantidad de animales, stock de materias primas, productos disponibles, etc.), muchas operaciones se realizan de forma manual o mediante herramientas desconectadas, provocando retrasos en la actualización del inventario, datos inconsistentes o duplicados, falta de visibilidad global del inventario y dificultad en la generación de informes centralizados.
+Por lo que es necesaria la implementación de una solución de digitalización que permita gestionar de forma eficiente, centralizada y segura la información generada en cada granja.
+
+\subsection{Valoración de las oportunidades de negocio previsibles en el sector}
+El sector agroganadero está en pleno proceso de digitalización mediante tecnologías como IoT\footnote{\textbf{IoT} es la red de objetos físicos equipados con tecnología (como sensores, software y conectividad) que les permite intercambiar datos con otros sistemas a través de internet.}, análisis de datos, automatización de procesos y sistemas inteligentes de inventario.
+
+Las principales oportunidades para Verdalia son:
+\begin{itemize}
+    \item Optimización del stock y reducción de pérdidas.
+    \item Mejora en trazabilidad y cumplimiento normativo.
+    \item Eficiencia en producción y logística.
+    \item Incremento de competitividad competitiva.
+    \item Capacidad de análisis estratégico mediante datos consolidados.
+\end{itemize}
+
+Estas oportunidades justifican la implementación de un proyecto tecnológico avanzado.
+
+\subsection{Solución propuesta}
+Se propone la implementación de una arquitectura de infraestructura centralizada basada en un único servidor Linux en Madrid —el cual contará con redundancia física para garantizar la continuidad del servicio—, con el objetivo de digitalizar y unificar la gestión del inventario de la empresa.
+
+Bajo este modelo, la base de datos se alojará de forma exclusiva en dicho entorno centralizado. Por su parte, en cada una de las granjas se desplegará un equipo local junto con un router, permitiendo a los operarios acceder de manera remota a la base de datos central a través de la aplicación web de la empresa. El servidor alojará una instancia local de PostgreSQL, que será utilizada como sistema gestor de base de datos (SGBD) para almacenar el inventario específico de cada granja, incluyendo registros sobre materias primas, stock de productos, animales, consumos y movimientos internos.
+
+La aplicación de gestión del inventario se desplegará como una aplicación web cliente-servidor, accesible desde los dispositivos de los empleados mediante un navegador web. Esta aplicación será la encargada de realizar las operaciones CRUD\footnote{\textbf{CRUD} son las cuatro funciones básicas para la manipulación de datos en una base de datos o sistema:
+Crear (Create), Leer (Read), Actualizar (Update) y Eliminar (Delete).} sobre la base de datos, mediante conexiones autenticadas y cifradas al servidor local de cada granja.
+
+La sede central contará con el servidor web donde se centraliza la aplicación y la base de datos, el cual recibirá las conexiones de los equipos remotos de cada granja. El control de acceso, la seguridad y la integridad de la red se gestionarán a través de un dispositivo firewall dedicado, encargado de aplicar las ACLs correspondientes para permitir únicamente el tráfico legítimo y autorizado. Mediante esta arquitectura, la aplicación web permitirá consultar y actualizar el estado del inventario de cada granja en tiempo real.
+
+Adicionalmente, se podrá implementar un sistema de replicación de datos en PostgreSQL (réplica lógica o física), con el fin de consolidar la información en la sede central, permitiendo análisis globales, generación de informes y toma de decisiones estratégicas basadas en datos actualizados.
+
+Toda la infraestructura se diseñará siguiendo principios de escalabilidad y seguridad, incorporando mecanismos de control de acceso.
+
+\subsection{Características específicas del proyecto}
+El proyecto requiere:
+
+\begin{itemize}
+    \item \textbf{Requisitos funcionales}: registro de inventario, consulta, modificación y generación de informes.
+    \item \textbf{Requisitos no funcionales}: seguridad y escalabilidad.
+    \item \textbf{Recursos humanos}: administradores de sistemas y desarrolladores.
+    \item \textbf{Recursos materiales}: servidores y dispositivos de acceso.
+\end{itemize}
+
+\subsection{Obligaciones fiscales, laborales y de prevención de riesgos}
+\textbf{Fiscales:}
+\begin{itemize}
+    \item Declaraciones de IVA y del Impuesto de Sociedades.
+    \item Obligaciones según epígrafe del IAE\footnote{\textbf{IAE} es un impuesto que grava el desarrollo, en territorio español, de actividades económicas.}.
+\end{itemize}
+
+\textbf{Laborales:}
+\begin{itemize}
+    \item Contratación conforme al convenio agroganadero.
+    \item Cotizaciones a la Seguridad Social.
+    \item Registro de jornada.
+\end{itemize}
+
+\textbf{Prevención de Riesgos Laborales:}
+\begin{itemize}
+    \item Formación obligatoria del personal.
+    \item Uso de EPI según actividad.
+    \item Plan de emergencias y protocolos preventivos.
+\end{itemize}
+
+\subsection{Ayudas y subvenciones}
+Verdalia puede optar a diversas ayudas:
+\begin{itemize}
+    \item Subvenciones nacionales para digitalización en el sector primario y secundario.
+    \item Programas autonómicos de modernización agroganadera.
+    \item Fondos europeos para innovación tecnológica.
+    \item Incentivos fiscales por inversión en infraestructura digital.
+\end{itemize}
+
+Los requisitos suelen incluir memoria técnica, presupuesto detallado y justificación del impacto del proyecto.
+
+\newpage
+
+
+\section{Planificación}
+El proyecto intermodular debió de haber sido iniciado a principio de curso. Esto no pudo ser posible para algunos debido a las dificultades en las que nos hemos encontrado los alumnos que cursamos algunas asignaturas de primer año. Aún así, hemos sido capaz de iniciar este proyecto con el fin de presentarlo a final de curso.
+
+La definición de hitos es importante para planificar el proyecto. Por ello, hemos dedicado tiempo a analizar qué hitos son los necesarios para el desarrollo del proyecto. Los siguientes puntos representan los hitos del proyecto y sus semanas de dedicación (orientativo):
+
+\begin{itemize}
+    \item Desarrollo de la documentación \textit{(Todo el curso)}
+    \item Análisis y definición de empresa \textit{(Semanas 3 - Semana 14)}
+    \begin{itemize}
+        \item Estudio del sector al que pertenece \textit{(Semana 3 - Semana 4)}
+        \item Estudio de la estructura de la empresa \textit{(Semana 5 - Semana 7)}
+        \item Análisis de las necesidades \textit{(Semana 8 - Semana 12)}
+        \item Obligaciones legales \textit{(Semana 13)}
+        \item Ayudas y subvenciones del gobierno para el tipo de empresa \textit{(Semana 14)}
+    \end{itemize}
+    \item Análisis de la infraestructura tecnológica necesaria \textit{(Semana 3 - Semana 17)} \cite{Apartado de base de datos pendiente de definir correctamente}
+    \begin{itemize}
+        \item Diseño lógico de la red \textit{(Semana 3 - Semana 10)}
+        \item Diseño de la Infraestructura Física y de Comunicaciones \textit{(Semana 11 - Semana 12)}
+        \item Diseño e Implantación del Sistema de Gestión de Datos (SGBD) \textit{(Semana 13 - Semana 17)}
+        \begin{itemize}
+            \item Valoración (Análisis de requerimientos, planificación y selección de la base de datos) \textit{(Semana 13)}
+            \item Diseño de base de datos (Modelo Entidad-Relacion y modelo relacional) \textit{(Semana 14 - Semana 15)}
+            \item Creación y configuración de la base de datos \textit{(Semana 16 - Semana 17)}
+        \end{itemize}
+        %\item Diseño del Centro de Procesamiento de Datos (CPD).
+    \end{itemize}
+    \item Implantación del Servidor de Directorio \textit{(Semana 18 - Semana 25)}
+    \begin{itemize}
+        \item Implantación de Servicios Básicos de Red \textit{(Semana 18)}
+        \item Implantación de Servicios de Comunicación \textit{(Semana 19 - Semana 20)}
+        \item Virtualización de Servicios \textit{(Semana 21 - Semana 25)}
+    \end{itemize}
+    \item Estudio de medidas de ciberseguridad y alta disponibilidad \textit{(Semana 26 - Semana 30)}
+    \begin{itemize}
+        \item Diseño e Implantación de la Política de Seguridad \textit{(Semana 26 - Semana 28)}
+        \item Implementación de Copias de Seguridad y Recuperación \textit{(Semana 29)}
+        \item Seguridad Perimetral\footnote{\textbf{Seguridad Perimetral} es el conjunto de herramientas y políticas que actúan como una barrera defensiva en el límite (perímetro) de una red, entre el entorno interno seguro y las redes externas no confiables como Internet, usando firewalls, IDS/IPS y VPNs para controlar y filtrar el tráfico, bloqueando amenazas como malware y accesos no autorizados, y protegiendo los datos y sistemas de una organización.} y Monitorización \textit{(Semana 30)}
+    \end{itemize}
+    \item Implantación de aplicaciones webs y otros servicios \textit{(Semana 31 - Semana 38)}
+    \begin{itemize}
+        \item Implantación de Aplicación/es Web Interna (Intranet) \textit{(Semana 31 - Semana 37)}
+        \item Migración y Cierre del Proyecto \textit{(Semana 38)}
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Calendario.png}
+    \caption{Calendario escolar 2025/2026}
+    \label{fig:Calendario}
+\end{figure}
+
+%La planificación propuesta es la siguiente:
+%\begin{enumerate}
+%    \item \textbf{Semana 1 (24/11/2025 - 30/11/2025):} Definición del proyecto, análisis de requisitos y primera estructura de la memoria, más empleo de herramientas para organizar proyectos (Trello).
+%    \item \textbf{Semana 2 (01/12/2025 - 07/12/2025):} Análisis y definición de la empresa.
+%    \item \textbf{Semana 3 (08/12/2025 - 14/12/2025):} Análisis y definición de la empresa.
+%    \item \textbf{Semana 4 (15/12/2025 - 21/12/2025):} Presentación de la idea del proyecto y propuestas de mejoras.
+%    \item \textbf{Semana 5 (12/01/2026 - 18/01/2026):} 
+%    \item \textbf{Semana 6 (19/01/2026 - 25/01/2026):} 
+%    \item \textbf{Semana 7 (26/01/2026 - 01/02/2026):} 
+%    \item \textbf{Semana 8 (02/02/2026 - 08/02/2026):} 
+%    \item \textbf{Semana 9 (09/02/2026 - 15/02/2026):} 
+%    \item \textbf{Semana 10 (16/02/2026 - 22/02/2026):} 
+%    \item \textbf{Semana 11 (23/02/2026 - 01/03/2026):} 
+%    \item \textbf{Semana 12 (02/03/2026 - 08/03/2026):} 
+%    \item \textbf{Semana 13 (09/03/2026 - 15/03/2026):} 
+%    \item \textbf{Semana 14 (16/03/2026 - 22/03/2026):} 
+%    \item \textbf{Semana 15 (23/03/2026 - 29/03/2026):} 
+%    \item \textbf{Semana 16 (06/04/2026 - 12/04/2026):} 
+%    \item \textbf{Semana 17 (13/04/2026 - 19/04/2026):} 
+%    \item \textbf{Semana 18 (20/04/2026 - 26/04/2026):} 
+%    \item \textbf{Semana 19 (27/04/2026 - 03/05/2026):} 
+%    \item \textbf{Semana 20 (04/05/2026 - 10/05/2026):} 
+%    \item \textbf{Semana 21 (11/05/2026 - 17/05/2026):} 
+%    \item \textbf{Semana 22 (18/05/2026 - 24/05/2026):} 
+%    \item \textbf{Semana 23 (25/05/2026 - 31/05/2026):} 
+%    \item \textbf{Semana 24 (01/06/2026 - 07/06/2026):} 
+%    \item \textbf{Semana 25 (08/06/2026 - 14/06/2026):} 
+%    \item \textbf{Semana 26 (15/06/2026 - 21/06/2026):} 
+%\end{enumerate}
+
+\clearpage
+
+\section{Infraestructura tecnológica}
+Previa a la creación de la infraestructura, es fundamental definir el número de dispositivos necesarios según su tipología y ubicación. Esta planificación permite dimensionar correctamente la red y garantizar su escalabilidad y rendimiento.
+
+Además, la infraestructura debe estructurarse por áreas, ya que no todos los dispositivos estarán ubicados en la sede central de Verdalia en Madrid, sino también en distintas granjas distribuidas por el territorio nacional.
+
+\begin{itemize}
+    \item \textbf{Sede central (Madrid):}
+    \begin{itemize}
+        \item 1 router: Encargado de gestionar la salida hacia Internet y recibir las conexiones entrantes desde las granjas.
+        \item 2 switches de acceso/distribución: Para la conexión física de la red local.
+        \item 1 switch de capa 3: Núcleo de la red local, responsable de la interconexión a alta velocidad y del enrutamiento inter-VLAN.
+        \item 16 equipos cliente: Distribuidos en los distintos departamentos.
+        \item 1 servidor central (Web / SGBD): Alojado en una zona aislada y segura de la red.
+        \item 1 firewall: Dispositivo de seguridad crítico que segmenta la red, aplicando las ACLs y protegiendo tanto la red interna como la zona desmilitarizada (DMZ).
+    \end{itemize}
+    
+    \item \textbf{Granjas (Cádiz, Vigo, Huelva, Asturias, etc.):}
+    \begin{itemize}
+        \item 1 router 
+        \item 1 equipo cliente por granja: Terminal desde el cual los operarios accederán a la gestión
+    \end{itemize}
+\end{itemize}
+
+Una vez definido este inventario, la creación de la infraestructura resulta más sencilla, aunque es importante seguir un enfoque estructurado y ordenado, sin omitir elementos clave del diseño de red.
+
+En la sede central, los 16 equipos no pertenecen a un único departamento, sino que se distribuyen entre diferentes áreas funcionales (Producción, Logística, Administración, etc.). Por este motivo, se hace necesario segmentar la red para mejorar la organización, la seguridad y el rendimiento.
+
+La solución adoptada consiste en la implementación de redes VLAN (Virtual Local Area Network), que permiten dividir una red física en múltiples redes lógicas independientes. Cada departamento se asignará a una VLAN específica, lo que facilita:
+
+\begin{itemize}
+    \item El aislamiento del tráfico entre departamentos
+    \item La mejora de la seguridad
+    \item Una gestión más eficiente de la red
+\end{itemize}
+
+En cuanto a la conectividad, el switch de capa 3 de la sede central desempeña un papel fundamental, actuando como el núcleo de interconexión de la red. Su importancia radica en su capacidad para combinar la conmutación a alta velocidad con funciones de enrutamiento avanzadas por hardware, lo que reduce la latencia y optimiza el tráfico de datos hacia la base de datos centralizada. Este dispositivo dispondrá de:
+
+\begin{itemize}
+    \item Dos interfaces dedicadas a la conexión con los switches de acceso/distribución mediante enlaces troncales (tagged), permitiendo el enrutamiento entre las distintas VLANs de forma eficiente.
+    \item Una interfaz dedicada a la conexión directa con la interfaz del firewall, garantizando que todo el tráfico local que intente salir de la red interna pase obligatoriamente por el filtro de seguridad.
+\end{itemize}
+
+Para proteger el servidor central (que unifica la aplicación web y el sistema gestor de bases de datos PostgreSQL) lo hemos ubicado de manera aislada dentro de una Zona Desmilitarizada (DMZ) independiente.
+El control de acceso, la seguridad y la integridad de todo este entorno se delegan en un dispositivo firewall dedicado. Este actúa como frontera de seguridad de tres patas interceptando el tráfico a través de sus interfaces:
+
+\begin{itemize}
+    \item eth0 (Hacia el router perimetral de la sede).
+    \item eth1 (Red Interna de la sede hacia el switch de capa 3).
+    \item eth2 (Hacia la interfaz eth0 del servidor en la DMZ).
+\end{itemize}
+
+La confidencialidad de la información se garantiza mediante la aplicación estricta de listas de control de acceso (ACLs) en el firewall. Estas reglas están configuradas para aislar por completo la base de datos de la red interna y, al mismo tiempo, publicar el puerto de la aplicación web hacia el exterior. De esta forma, se permite el acceso legítimo en tiempo real únicamente al tráfico autorizado, mitigando riesgos de intrusión y protegiendo la infraestructura contra amenazas.
+
+Por otro lado, cada una de las granjas distribuidas por el territorio nacional cuenta con una infraestructura mínima compuesta por su propio router (r1, r2, etc.) y un equipo cliente.
+
+Dado que el modelo arquitectónico es centralizado, las granjas no disponen de bases de datos locales. Cuando un operario de cualquier granja necesita consultar o actualizar el inventario, su equipo local envía la solicitud a través de su router, rndo por internet hasta alcanzar la IP pública del router de la sede central.
+
+El Router de la sede recibe estas peticiones externas y las redirige inmediatamente hacia el Firewall, el cual inspecciona el paquete, verifica las ACLs de procedencia y le da paso al Servidor Web dentro de la DMZ. Gracias a este flujo de red, todas las sedes remotas pueden operar en tiempo real a través de la aplicación web de manera ágil, centralizada y completamente segura.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{diagrama_sede-central_verdalia_FIREWALL.jpeg}
+    \caption{Diagrama de la Infraestructura de Red de Verdalia}
+    \label{fig:Diagrama}
+\end{figure}
+%\newpage
+
+%\begin{lstlisting}[language=bash, caption=Ejemplo de código]
+%# Código de ejemplo
+%comando --opcion argumento
+%echo "Texto de ejemplo"
+%\end{lstlisting}
+\newpage
+\clearpage
+\newpage
+\section{Kathará}
+\subsection{Introducción}
+
+Para el diseño, validación y despliegue de nuestra infraestructura de red, hemos seleccionado Kathará como nuestra herramienta central de emulación. Kathará es un entorno de simulación de redes de código abierto basado en nodo es de Docker. Su objetivo principal es permitir la creación y prueba de escenarios de red complejos de una manera ligera, rápida y completamente aislada, sin el enorme consumo de recursos de hardware que requerirían las máquinas virtuales tradicionales.
+
+Kathará nos permite trasladar el diseño lógico de nuestro diagrama directamente a un entorno interactivo y funcional. Nos ayudará a simular y validar nuestra red a través de dos pilares operativos:
+\subsubsection {Replicación exacta de nuestra topología (lab.conf)}
+En él definiremos qué nodos existen en nuestra infraestructura y cómo se interconectan a través de dominios de colisión.
+\subsubsection {Automatización del arranque de los nodos (.startup)}
+Para que nuestra red simule un comportamiento real desde el primer segundo, cada nodo cuenta con un archivo de arranque con la extensión .startup (por ejemplo, pc1.startup).
+
+Este archivo es un script de Bash donde automatizamos la configuración inicial del dispositivo. Nos resultará vital para nuestras tareas de configuracion como pro ejemplo: asignar las direcciones IP correspondientes a cada subred y VLAN, levantar los enlaces de comunicación y definir las rutas estáticas, implementar y testear de forma inmediata nuestras políticas de seguridad mediante reglas de iptables (comprobando qué tráfico se permite o se deniega entre sedes) y mucho más que mostraremos mas adelante.
+
+\newpage
+\subsection {Contenido del directorio de nuestro laboratorio}
+\begin{verbatim}
+lab.conf            fw.startup        pc14.startup  pc7.startup  
+Almeria.startup     internet.startup  pc15.startup  pc8.startup  
+Asturias.startup    Alicante.startup  pc16.startup  pc9.startup  
+Cadiz.startup       pc1.startup       pc2.startup   r1.startup   
+Vigo.startup        pc10.startup      pc3.startup   r2.startup   
+Huelva.startup      pc11.startup      pc4.startup   r3.startup   
+Rsede.startup       pc12.startup      pc5.startup   r4.startup   
+Valladolid.startup  pc13.startup      pc6.startup   r5.startup
+r6.startup          r7.startup        swl3.startup  shared
+sw1.startup         sw2.startup       server.startup
+\end{verbatim}
+\subsection{Configuración del laboratorio}
+\subsubsection{switches}
+La configuración de los switches en nuestro escenario de Kathará emula el comportamiento de conmutadores gestionables capaces de trabajar con enlaces troncales (trunk) y segmentación de tráfico mediante VLANs (IEEE 802.1Q). Dado que Kathará utiliza nodos Linux estándar, esta lógica de capa 2 se implementa levantando interfaces lógicas de VLAN y agrupándolas con puertos físicos mediante puentes de red virtuales (bridges).
+
+En el caso de \textbf{sw1}, el script de arranque inicializa sus nueve interfaces físicas. La interfaz \texttt{eth0} se establece como el enlace troncal conectado directamente hacia el switch de capa 3. Sobre esta interfaz física se crean cuatro subinterfaces lógicas correspondientes a las VLANs 10, 20, 30 y 40. Para comunicar los equipos finales con sus respectivas redes, se crean cuatro puentes de red identificados por colores:
+\begin{itemize}
+    \item \textbf{rojo (VLAN 10):} Agrupa la subinterfaz troncal \texttt{eth0.10} con los puertos físicos \texttt{eth1} y \texttt{eth2}.
+    \item \textbf{azul (VLAN 20):} Agrupa \texttt{eth0.20} junto con los puertos \texttt{eth3} y \texttt{eth4}.
+    \item \textbf{amarillo (VLAN 30):} Asocia \texttt{eth0.30} con las interfaces de acceso \texttt{eth5} y \texttt{eth6}.
+    \item \textbf{verde (VLAN 40):} Vincula \texttt{eth0.40} con los puertos de usuario \texttt{eth7} y \texttt{eth8}.
+\end{itemize}
+
+Por su parte, \textbf{sw2} replica exactamente la misma estructura de aislamiento y conmutación pero para un segundo bloque de subredes. Utiliza igualmente su interfaz \texttt{eth0} como enlace troncal, pero en este caso encapsula las VLANs 50, 60, 70, 80 y la VLAN 40 (que actúa como nexo común o de tránsito si es necesario). Los puentes virtuales creados en este conmutador son:
+\begin{itemize}
+    \item \textbf{naranja (VLAN 50):} Conecta \texttt{eth0.50} con los puertos de acceso \texttt{eth7} y \texttt{eth8}.
+    \item \textbf{Fucsia (VLAN 60):} Une \texttt{eth0.60} con las interfaces físicas \texttt{eth5} y \texttt{eth6}.
+    \item \textbf{verdeclaro (VLAN 70):} Agrupa \texttt{eth0.70} con los puertos \texttt{eth3} y \texttt{eth4}.
+    \item \textbf{morado (VLAN 80):} Asocia la subinterfaz \texttt{eth0.80} con los accesos \texttt{eth1} y \texttt{eth2}.
+\end{itemize}
+
+Finalmente, el dispositivo \textbf{swl3} actúa como el núcleo de la red (Core Switch) operando en capa 3. Este equipo no realiza funciones de puenteado (bridging), sino de enrutamiento inter-VLAN. Dispone de tres interfaces principales: su interfaz \texttt{eth0} se conecta directamente a la red perimetral o de salida, configurándose con una ruta por defecto hacia la puerta de enlace IP \texttt{192.168.90.6}. Las interfaces \texttt{eth1} y \texttt{eth2} actúan como los enlaces troncales hacia \textbf{sw1} y \textbf{sw2} respectivamente. Sobre \texttt{eth1} se levantan las subinterfaces de la VLAN 10 a la 40, asignándoles la dirección IP \texttt{.254} de cada rango de red para que funcionen como el Default Gateway de los equipos de esas subredes. Del mismo modo, sobre \texttt{eth2} se configuran las direcciones IP de pasarela para las VLANs de la 50 a la 80. Además, para permitir que los paquetes de las redes internas puedan salir al exterior enmascarando sus IPs privadas, se aplica una regla de NAT utilizando \texttt{iptables} con la acción \texttt{MASQUERADE} a través de su interfaz de salida \texttt{eth0}.
+
+\begin{lstlisting}[language=bash, caption=Configuración bash de sw1.startup]
+ifconfig eth0 up
+ifconfig eth1 up
+ifconfig eth2 up
+ifconfig eth3 up
+ifconfig eth4 up
+ifconfig eth5 up
+ifconfig eth6 up
+ifconfig eth7 up
+ifconfig eth8 up
+
+ip link add link eth0 name eth0.10 type vlan id 10
+ifconfig eth0.10 up 
+
+ip link add link eth0 name eth0.20 type vlan id 20
+ifconfig eth0.20 up 
+
+ip link add link eth0 name eth0.30 type vlan id 30
+ifconfig eth0.30 up 
+
+ip link add link eth0 name eth0.30 type vlan id 30
+ifconfig eth0.30 up 
+
+ip link add link eth0 name eth0.40 type vlan id 40
+ifconfig eth0.40 up 
+
+brctl addbr rojo
+brctl addif rojo eth0.10
+brctl addif rojo eth1
+brctl addif rojo eth2
+ifconfig rojo up
+
+brctl addbr azul
+brctl addif azul eth0.20
+brctl addif azul eth3
+brctl addif azul eth4
+ifconfig azul up
+
+brctl addbr amarillo
+brctl addif amarillo eth0.30
+brctl addif amarillo eth5
+brctl addif amarillo eth6
+ifconfig amarillo up
+
+brctl addbr verde
+brctl addif verde eth0.40
+brctl addif verde eth7
+brctl addif verde eth8
+ifconfig verde up
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de sw2.startup]
+ifconfig eth0 up
+ifconfig eth1 up
+ifconfig eth2 up
+ifconfig eth3 up
+ifconfig eth4 up
+ifconfig eth5 up
+ifconfig eth6 up
+ifconfig eth7 up
+ifconfig eth8 up
+
+ip link add link eth0 name eth0.50 type vlan id 50
+ifconfig eth0.50 up 
+
+ip link add link eth0 name eth0.60 type vlan id 60
+ifconfig eth0.60 up 
+
+ip link add link eth0 name eth0.70 type vlan id 70
+ifconfig eth0.70 up 
+
+ip link add link eth0 name eth0.80 type vlan id 80
+ifconfig eth0.80 up 
+
+ip link add link eth0 name eth0.40 type vlan id 40
+ifconfig eth0.40 up 
+
+brctl addbr naranja
+brctl addif naranja eth0.50
+brctl addif naranja eth7
+brctl addif naranja eth8
+ifconfig naranja up
+
+brctl addbr Fucsia
+brctl addif Fucsia eth0.60
+brctl addif Fucsia eth5
+brctl addif Fucsia eth6
+ifconfig Fucsia up
+
+brctl addbr verdeclaro
+brctl addif verdeclaro eth0.70
+brctl addif verdeclaro eth3
+brctl addif verdeclaro eth4
+ifconfig verdeclaro up
+
+brctl addbr morado
+brctl addif morado eth0.80
+brctl addif morado eth1
+brctl addif morado eth2
+ifconfig morado up
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de swl3.startup]
+ifconfig eth0 up
+ifconfig eth1 up
+ifconfig eth2 up
+
+ip link add link eth1 name eth1.10 type vlan id 10
+ifconfig eth1.10 10.0.10.254/24 up
+
+ip link add link eth1 name eth1.20 type vlan id 20
+ifconfig eth1.20 10.0.20.254/24 up
+
+ip link add link eth1 name eth1.30 type vlan id 30
+ifconfig eth1.30 10.0.30.254/24 up 
+
+ip link add link eth1 name eth1.40 type vlan id 40
+ifconfig eth1.40 10.0.40.254/24 up  
+
+ip link add link eth2 name eth2.50 type vlan id 50
+ifconfig eth2.50 10.0.50.254/24 up
+
+ip link add link eth2 name eth2.60 type vlan id 60
+ifconfig eth2.60 10.0.60.254/24 up
+
+ip link add link eth2 name eth2.70 type vlan id 70
+ifconfig eth2.70 10.0.70.254/24 up
+
+ip link add link eth2 name eth2.80 type vlan id 80
+ifconfig eth2.80 10.0.80.254/24 up
+
+route add default gw 192.168.90.6 dev eth0
+
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+\end{lstlisting}
+\newpage
+\subsubsection{Equipos}
+Los equipos finales (hosts) suelen ser los nodos más sencillos de configurar dentro del laboratorio de Kathará, ya que su función principal es actuar como origen y destino del tráfico de usuario (clientes o servidores locales). 
+
+Al estar el aislamiento de capa 2 completamente gestionado por los switches de acceso (\textbf{sw1} y \textbf{sw2}), los equipos no necesitan tener constancia de las etiquetas de las VLANs ni configurar subinterfaces complejas. Su configuración se limita a levantar su interfaz de red física nativa (\texttt{eth0}), asignarle una dirección IP estática perteneciente al rango de red asignado a su departamento o color, y establecer su máscara de subred correspondiente (habitualmente \texttt{/24}). 
+
+Para garantizar la conectividad fuera de su propia red local, cada equipo configura una puerta de enlace mediante el comando \texttt{route add default gw}. Esta regla apunta directamente hacia la dirección IP \texttt{.254} configurada en el switch de capa 3 (\textbf{swl3}) para su respectiva VLAN, permitiendo de esta forma el flujo de tráfico inter-VLAN y la salida supervisada hacia el resto de sedes o internet.
+
+A continuación muestro la configuración del primer y último equipo de la sede de madrid.
+\begin{lstlisting}[language=bash, caption=Configuración bash de pc1.startup]
+ifconfig eth0 10.0.10.2/24 up
+
+route add default gw 10.0.10.254 dev eth0
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de pc16.startup]
+ifconfig eth0 10.0.80.3/24 up
+
+route add default gw 10.0.80.254 dev eth0
+\end{lstlisting}\subsubsection{Configuración de Infraestructura Central + Seguridad}
+Para el nodo \textbf{server}, Kathará inicializa una única interfaz virtual (\texttt{eth0}) vinculada a un dominio de colisión aislado que actúa como la zona desmilitarizada (DMZ). El script de automatización levanta el enlace asignándole una IP estática dentro del espacio de direccionamiento del nodo (\texttt{192.168.100.10/24}). Para asegurar que este nodo pueda responder a las peticiones procedentes de otros dominios simulados, el script inyecta en su tabla de enrutamiento local una ruta por defecto que apunta a la interfaz del nodo firewall.
+
+El nodo del cortafuegos funciona  como nexo de unión de tres dominios de colisión a través de sus interfaces \texttt{eth0}, \texttt{eth1} y \texttt{eth2}. Su script de inicialización realiza tres tareas fundamentales dentro del laboratorio:
+\begin{enumerate}
+    \item \textbf{Direccionamiento de interfaces:} Inicializa los tres enlaces asignándoles sus respectivas IPs.
+    \item \textbf{Tabla de enrutamiento:} Para que Kathará pueda reenviar paquetes correctamente hacia las subredes de acceso del laboratorio, se introducen rutas estáticas dentro del espacio de nombres del nodo indicando que los rangos \texttt{10.0.X.0/24} son accesibles a través de la interfaz conectada al switch de capa 3 (\textbf{swl3}). Además, se le dota de una dirección IP como gateway hacia el router de la sede.
+    \item \textbf{Aplicación de políticas de Netfilter/iptables:} El script genera un conjunto de reglas de cortafuegos. La primera regla bloquea todo el trafico a nivel general y define excepciones para autorizar el flujo entre las interfaces del laboratorio (permitiendo el acceso interno hacia el servidor, controlando el tráfico web externo del puerto 80 y habilitando la salida a internet mediante el enmascaramiento de red.
+\end{enumerate}
+
+Finalmente, llegamos al nodo \textbf{rsede}, su archivo de arranque configura dos interfaces virtuales: una conectada hacia el dominio de colisión compartido con el cortafuegos (\texttt{eth0}) y otra que simula el enlace hacia la red del ISP (internet) (\texttt{eth1}). Dado que este nodo debe saber cómo devolver las respuestas hacia las subredes de la sede, su script de arranque se encarga de poblar su tabla de enrutamiento, además de enmascarar mediante una directiva NAT las IPs de cualquier nodo de la red que de permiso el firewall para poder salir fuera de la red.
+\begin{lstlisting}[language=bash, caption=Configuración bash de FW.startup]
+ifconfig eth0 192.168.90.2/30 up
+ifconfig eth1 192.168.90.6/30 up
+ifconfig eth2 192.168.100.1/24 up
+
+route add -net 10.0.10.0/24 gw 192.168.90.5 dev eth1
+route add -net 10.0.20.0/24 gw 192.168.90.5 dev eth1
+route add -net 10.0.30.0/24 gw 192.168.90.5 dev eth1
+route add -net 10.0.40.0/24 gw 192.168.90.5 dev eth1
+route add -net 10.0.50.0/24 gw 192.168.90.5 dev eth1 
+route add -net 10.0.60.0/24 gw 192.168.90.5 dev eth1
+route add -net 10.0.70.0/24 gw 192.168.90.5 dev eth1 
+route add -net 10.0.80.0/24 gw 192.168.90.5 dev eth1
+
+route add default gw 192.168.90.1 dev eth0
+
+#Regla 1: Dropea todo el trafico saliente a excepcion del permitido con otras reglas.
+iptables -P FORWARD DROP
+
+#Regla 2: Los nodos de la sede (eth1) pueden iniciar CUALQUIER trafico hacia el server (eth2)
+iptables -A FORWARD -i eth1 -o eth2 -s 10.0.0.0/16 -d 192.168.100.10 -j ACCEPT
+
+#Regla 3: Permite el tráfico de vuelta, evitando que si ha pasado el filtro de la regla 2 luego al volver no se descarte, mediante conexiones establecidas previamente.
+iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Regla 4: Permitir desde Internet (vía eth0) se pueda acceder solo a la WEB del servidor (eth2)
+iptables -A FORWARD -i eth0 -o eth2 -d 192.168.100.10 -p tcp --dport 80 -j ACCEPT
+
+# Regla 5: Permitir que la Sede (eth1) salga hacia Internet (eth0)
+iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de Rsede.startup]
+ifconfig eth0 192.168.90.1/30 up
+ifconfig eth1 200.100.50.2/30 up
+
+route add -net 10.0.10.0/24 gw 192.168.90.2 dev eth0
+route add -net 10.0.20.0/24 gw 192.168.90.2 dev eth0
+route add -net 10.0.30.0/24 gw 192.168.90.2 dev eth0
+route add -net 10.0.40.0/24 gw 192.168.90.2 dev eth0
+route add -net 10.0.50.0/24 gw 192.168.90.2 dev eth0 
+route add -net 10.0.60.0/24 gw 192.168.90.2 dev eth0
+route add -net 10.0.70.0/24 gw 192.168.90.2 dev eth0 
+route add -net 10.0.80.0/24 gw 192.168.90.2 dev eth0 
+
+route add default gw 200.100.50.1 dev eth1
+
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de server.startup]
+ifconfig eth0 192.168.100.10/24 up
+
+route add default gw 192.168.100.1 dev eth0
+\end{lstlisting}
+\subsubsection{Configuración de las Sedes Remotas e Internet}
+Para emular la interconectividad geográfica de la organización, la red extiende su topología fuera de la sede central mediante el despliegue de un nodo que simula Internet, una serie de routers (\textbf{r1} a \textbf{r7}) y los nodos que representan a los hosts finales distribuidos en las distintas provincias. 
+
+Dentro del laboratorio, el nodo central de esta infraestructura externa es \textbf{internet}. En lugar de actuar como un router convencional, en Kathará este nodo funciona interconectando múltiples dominios de colisión punto a punto. Su script de arranque inicializa cada una de sus interfaces virtuales asignándoles las direcciones IP  correspondientes (por ejemplo, la \texttt{200.100.50.1} en su interfaz hacia la sede central y las primeras IPs útiles de los rangos \texttt{80.25.40.X/30} para los enlaces con los routers provinciales), poblando su tabla de enrutamiento interna para simular que esas redes podrian verse por medio de internet.
+\begin{lstlisting}[language=bash, caption=Configuración bash de internet.startup]
+ifconfig eth0 200.100.50.1/30 up
+ifconfig eth1 80.25.40.1/30 up
+ifconfig eth2 80.25.40.5/30 up
+ifconfig eth3 80.25.40.9/30 up
+ifconfig eth4 80.25.40.13/30 up
+ifconfig eth5 80.25.40.17/30 up
+ifconfig eth6 80.25.40.21/30 up
+ifconfig eth7 80.25.40.25/30 up
+
+
+route add -net 10.10.0.0/24 gw 80.25.40.2 dev eth1
+route add -net 10.20.0.0/24 gw 80.25.40.6 dev eth2
+route add -net 10.30.0.0/24 gw 80.25.40.10 dev eth3
+route add -net 10.40.0.0/24 gw 80.25.40.14 dev eth4
+route add -net 10.50.0.0/24 gw 80.25.40.18 dev eth5
+route add -net 10.60.0.0/24 gw 80.25.40.22 dev eth6
+route add -net 10.70.0.0/24 gw 80.25.40.26 dev eth7 
+
+route add default gw 200.100.50.2 dev eth0
+
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+\end{lstlisting}
+
+Por su parte, los routers provinciales (\textbf{r1} a \textbf{r7}) se implementan como nodos de dos interfaces encargados de romper el dominio de difusión entre la red pública simulada y las redes de área local (LAN) de cada delegación:
+\begin{itemize}
+    \item \textbf{Cádiz (r1):} Conecta su interfaz \texttt{eth1} al dominio público \texttt{W} (\texttt{80.25.40.2/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{X}, con la IP \texttt{10.10.0.1/24}.
+    \item \textbf{Vigo (r2):} Vincula \texttt{eth1} al dominio de colisión \texttt{Y} (\texttt{80.25.40.6/30}) y \texttt{eth0} al dominio de colisión \texttt{Z} (\texttt{10.20.0.1/24}).
+    \item \textbf{Huelva (r3):} Enlaza \texttt{eth1} al dominio de colisión \texttt{A1} (\texttt{80.25.40.10/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{B1} (\texttt{10.30.0.1/24}).
+    \item \textbf{Asturias (r4):} Asocia \texttt{eth1} al dominio de colisión \texttt{C1} (\texttt{80.25.40.14/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{D1} (\texttt{10.40.0.1/24}).
+    \item \textbf{Almería (r5):} Conecta \texttt{eth1} al dominio de colisión \texttt{E1} (\texttt{80.25.40.18/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{F1} (\texttt{10.50.0.1/24}).
+    \item \textbf{Alicante (r6):} Une \texttt{eth1} al dominio de colisión \texttt{G1} (\texttt{80.25.40.22/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{H1} (\texttt{10.60.0.1/24}).
+    \item \textbf{Valladolid (r7):} Configura \texttt{eth1} sobre el dominio de colisión \texttt{I1} (\texttt{80.25.40.26/30}) y su interfaz \texttt{eth0} al dominio de colisión \texttt{J1} (\texttt{10.70.0.1/24}).
+\end{itemize}
+
+Los scripts \texttt{.startup} de estos siete routers automatizan el levantamiento de sus interfaces y la inyección de una ruta por defecto que apunta hacia la IP correspondiente del nodo \textbf{internet}, permitiendo que cualquier paquete que abandone la provincia sea redirigido correctamente por la infraestructura troncal del laboratorio.
+
+Finalmente, los equipos remotos de las provincias (\textbf{Cádiz}, \textbf{Vigo}, \textbf{Huelva}, \textbf{Asturias}, \textbf{Almería}, \textbf{Alicante} y \textbf{Valladolid}) se estructuran como nodos de una sola interfaz física (\texttt{eth0}). Sus respectivos archivos de arranque automatizan la asignación de su dirección IP estática (\texttt{10.X.0.10/24}) y configuran de forma estricta su default gateway apuntando a la interfaz \texttt{eth0} del router de su propia delegación. Al quedar aislados en sus respectivos dominios de colisión locales (\texttt{X}, \texttt{Z}, \texttt{B1}, \texttt{D1}, \texttt{F1}, \texttt{H1} y \texttt{J1}).
+\begin{lstlisting}[language=bash, caption=Configuración bash de r1.startup]
+ifconfig eth0 10.10.0.1/24 up
+ifconfig eth1 80.25.40.2/30 up
+
+route add default gw 80.25.40.1 dev eth1
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de r7.startup]
+ifconfig eth0 10.70.0.1/24 up
+ifconfig eth1 80.25.40.26/30 up
+
+route add default gw 80.25.40.25 dev eth1
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de Cadiz.startup]
+ifconfig eth0 10.10.0.10/24 up
+
+route add default gw 10.10.0.1 dev eth0
+\end{lstlisting}
+\begin{lstlisting}[language=bash, caption=Configuración bash de Valladolid.startup]
+ifconfig eth0 10.70.0.10/24 up
+
+route add default gw 10.70.0.1 dev eth0
+\end{lstlisting}
+\subsection{Demostración gráfica de la conectividad}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Captura desde 2026-05-22 14-36-25.png}
+    \caption{Prueba de conectividad inter-VLAN pc1 a pc16}
+    \label{fig:Captura1}
+\end{figure}
+\newpage
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Captura desde 2026-05-22 14-36-28.png}
+    \caption{Prueba de conectividad de Alicante con Internet}
+    \label{fig:Captura2}
+\end{figure}
+\newpage
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Captura desde 2026-05-22 14-37-31.png}
+    \caption{Prueba de conectividad de pc16 con Internet}
+    \label{fig:Captura3}
+\end{figure}
+\newpage
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Captura desde 2026-05-22 14-39-56.png}
+    \caption{Intento fallido del servidor para llegar por si mismo a los equipos de la sede gracias al firewall}
+    \label{fig:Captura4}
+\end{figure}
+
+\newpage
+\section{Aplicación del inventariado}
+
+\subsection{Introducción}
+Esta aplicación está diseñada utilizando el framework Django con una base de datos PostgreSQL. Como se ha mencionado anteriormente, el propósito principal de esta aplicación es facilitar a las granjas la gestión de su inventario, incluyendo animales, alimentos y productos derivados.
+
+La interfaz ha sido diseñada con un enfoque intuitivo y sencillo, permitiendo que cualquier empleado pueda acceder rápidamente a las distintas funcionalidades sin necesidad de conocimientos técnicos avanzados. Además, el sistema incorpora un registro automático de cambios, permitiendo consultar el historial de modificaciones realizadas sobre cada animal, alimento o producto almacenado en la base de datos.
+\subsubsection{Django}
+Django es un framework de desarrollo web de código abierto escrito en Python, orientado al desarrollo rápido y seguro de aplicaciones web. Este framework sigue el patrón de diseño MVT\footnote{\textbf{MVT (Modelo, Vista, Plantilla)} de Django es una variación del clásico MVC. Separa el código en tres componentes: Modelo (datos y base de datos), Vista (lógica de negocio y peticiones), y Plantilla (interfaz de usuario).}, facilitando la separación entre la lógica de negocio, la interfaz visual y la gestión de datos.
+
+Además, Django permite una administración eficiente de la base de datos mediante su panel administrativo integrado, facilitando tareas de mantenimiento y supervisión del sistema.
+
+\subsubsection{PostgreSQL}
+
+PostgreSQL es un sistema gestor de bases de datos relacional de código abierto orientado a entornos profesionales y empresariales. Este SGBD destaca por su estabilidad, seguridad, escalabilidad y compatibilidad con grandes volúmenes de información.
+
+Django se conecta a PostgreSQL utilizando el adaptador \texttt{psycopg2}, permitiendo que la aplicación interactúe con la base de datos mediante modelos definidos en Python. Gracias al ORM\footnote{\textbf{ORM} es una técnica de software que nos permite manipular datos en una base de datos de manera más intuitiva, utilizando objetos en lugar de escribir consultas SQL explícitas. Django simplifica esto al permitir que los desarrolladores trabajen con Modelos y QuerySets.} de Django, no es necesario realizar consultas SQL manuales para las operaciones básicas del sistema.
+
+La base de datos almacena información estructurada en diferentes tablas relacionadas entre sí.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{er.png}
+    \caption{Modelo lógico de la base de datos de la aplicación de Verdalia}
+    \label{fig:ER}
+\end{figure}
+
+\subsection{Funcionamiento}
+La aplicación ha sido diseñada teniendo en cuenta las necesidades identificadas durante el análisis del proyecto.
+
+En cada granja existirá al menos un empleado encargado de gestionar el inventario diario. Cada trabajador iniciará sesión utilizando una cuenta asociada a la granja correspondiente. Por ejemplo, si el empleado se encuentra en la granja de Cádiz, iniciará sesión con el usuario \texttt{cadiz} y la contraseña predeterminada para todas las cuentas que es \texttt{verdalia2026}.
+
+Una vez autenticado correctamente, el usuario accederá a un panel de control principal donde podrá visualizar un resumen general del estado del inventario organizado por categorías:
+
+\begin{itemize}
+    \item \textbf{Animales:} Clasificación por tipo de animal (cerdo, vaca, gallina, etc.).
+    
+    \item \textbf{Alimentos:} Registro y visualización de los distintos alimentos y medicamentos disponibles en la granja.
+    
+    \item \textbf{Productos:} Clasificación de productos generados (carne, leche, huevos, etc.).
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Panel_control_Inventariado.png}
+    \caption{Panel de control de la aplicación de Verdalia de la granja de Cádiz}
+    \label{fig:Panel_Control}
+\end{figure}
+
+\newpage
+En la barra lateral izquierda se puede acceder a las distintas categorías del inventario. Desde cada apartado es posible consultar individualmente los registros de animales, alimentos y productos, permitiendo realizar operaciones de creación, edición, eliminación y visualización de detalles de forma sencilla e intuitiva.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Animales_Inventariado.png}
+    \caption{Vista de los animales de la granja de Cádiz}
+    \label{fig:animales_cadiz}
+\end{figure}
+
+\clearpage
+
+Además, todas las modificaciones realizadas sobre los registros quedan almacenadas automáticamente en el sistema. Esto permite mantener un historial de cambios completo y mejorar la trazabilidad de la información gestionada en cada granja.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Historial_cambios_Inventariado.png}
+    \caption{Historial de cambios de la granja de Cádiz}
+    \label{fig:historial_cambios}
+\end{figure}
+
+Por último, se ha incorporado una sección de reportes para facilitar la comunicación entre las granjas y la sede central. Mediante este apartado, los empleados pueden informar rápidamente de incidencias como problemas de suministro, fallos técnicos o animales en estado crítico de salud.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Reportes_Inventariado.png}
+    \caption{Sistema de reportes de la granja de Cádiz}
+    \label{fig:reportes_cadiz}
+\end{figure}
+
+\clearpage
+
+\subsection{Despliegue}
+La aplicación se desplegará sobre una máquina virtual o servidor físico con Ubuntu Server 26 como sistema operativo principal. En dicho servidor se instalarán y configurarán los siguientes componentes:
+
+\begin{itemize}
+    \item \textbf{OpenSSH Server}: acceso remoto seguro para administración del sistema.
+    
+    \item \textbf{PostgreSQL}: sistema gestor de base de datos utilizado por la aplicación.
+    
+    \item \textbf{Django}: framework principal utilizado para el desarrollo de la aplicación web.
+\end{itemize}
+
+\subsubsection{Configuración de PostgreSQL en Django}
+
+Para conectar Django con PostgreSQL es necesario instalar previamente el módulo de Python \texttt{psycopg2-binary}, encargado de permitir la comunicación entre la aplicación y la base de datos.
+
+Una vez instalado el módulo, se debe modificar el archivo \texttt{settings.py} del proyecto Django realizando los siguientes cambios:
+
+\begin{itemize}
+    \item Añadir \texttt{django\_extensions} dentro de \texttt{INSTALLED\_APPS}.
+    
+    \item Configurar el apartado \texttt{DATABASES} con los datos correspondientes a PostgreSQL.
+\end{itemize}
+
+\begin{verbatim}
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'verdalia',
+        'USER': 'verdalia',
+        'PASSWORD': '',
+        'HOST': 'localhost',
+        'PORT': '',
+    }
+}
+\end{verbatim}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Tablas-Inventariado.png}
+    \caption{Tablas de la aplicación de Verdalia}
+    \label{fig:tablas_verdalia}
+\end{figure}
+
+\subsection{Configuración de acceso externo}
+
+Para permitir el acceso a la aplicación desde otras direcciones IP externas, es necesario modificar la variable \texttt{ALLOWED\_HOSTS} dentro del archivo \texttt{settings.py}.
+
+Una posible configuración sería:
+
+\begin{verbatim}
+ALLOWED_HOSTS = ['*']
+\end{verbatim}
+
+Sin embargo, esta configuración resulta poco segura, ya que permite conexiones desde cualquier dirección IP. Por este motivo, lo más recomendable es especificar únicamente las direcciones IP o dominios autorizados:
+
+\begin{verbatim}
+ALLOWED_HOSTS = ['direccion-ip-o-dominio']
+\end{verbatim}
+
+De esta forma se mejora la seguridad de la aplicación limitando los accesos únicamente a hosts autorizados.
+
+\newpage
+\section{Conclusiones y líneas futuras}
+\subsection{Conclusión y consecución de objetivos}
+La realización de este proyecto intermodular ha permitido el diseño, despliegue y validación de una infraestructura tecnológica integral para \textit{Verdalia}, resolviendo de manera eficiente las necesidades de interconectividad, seguridad y gestión centralizada planteadas inicialmente. 
+
+A lo largo del desarrollo, se han alcanzado con éxito los siguientes objetivos estratégicos:
+\begin{itemize}
+    \item \textbf{Diseño de Red Robusto y Escalable:} Se ha estructurado una topología de red segmentada mediante VLANs que separa eficazmente el tráfico, interconectando de forma óptima la sede central con las sedes remotas.
+    \item \textbf{Seguridad Perimetral e Interna:} Mediante la implementación de políticas estrictas de firewall, se ha garantizado el principio de mínimo privilegio, donde los servidores y la infraestructura quedan protegidos ante accesos no autorizados.
+    \item \textbf{Digitalización y Automatización del Inventario:} El desarrollo de la aplicación web utilizando el \textit{framework} Django y una base de datos relacional PostgreSQL proporciona a \textit{Verdalia} una herramienta centralizada e intuitiva para supervisar los recursos de las granjas, sustituyendo procesos manuales por un sistema auditable con historiales de cambios y reportes en tiempo real.
+\end{itemize}
+
+\subsection{Dificultades encontradas y soluciones}
+El despliegue de una infraestructura de esta envergadura ha supuesto diversos desafíos técnicos que requirieron investigación y un profundo proceso de diagnóstico (\textit{troubleshooting}):
+\begin{enumerate}
+    \item \textbf{Enrutamiento Inter-VLAN y Trunking en Kathará:} Configurar el paso de múltiples VLANs a través de interfaces compartidas (enlaces \textit{trunk}) entre los switches simulados y los routers generó conflictos de direccionamiento IP e interfaces caídas. 
+    \item \textbf{Solución aplicada:} Se revisó minuciosamente el archivo de configuración global \texttt{lab.conf} para asegurar que los dominios de colisión de Kathará mapearan exactamente las subinterfaces virtuales (\texttt{ethX.VLAN}) y que el protocolo de enrutamiento conociera de forma exacta las redes de cada sede remota.
+    \item \textbf{Error de sintaxis (\textit{syntax error}) por mayúsculas en \texttt{lab.conf}:} Durante las primeras fases de despliegue del laboratorio, el simulador arrojaba errores sintácticos persistentes al intentar levantar el entorno. El origen del fallo fue que los nombres de los dominios de colisión asociados a las provincias (como \texttt{Cadiz}, \texttt{Alicante}, etc.) se habían definido con la primera letra en mayúscula dentro del archivo de configuración global. Kathará es estricto con la nomenclatura de sus variables de entorno y dominios, interpretando estos caracteres en mayúscula como fallos de sintaxis.
+    \item \textbf{Solución aplicada:} Se realizó una refactorización completa del archivo \texttt{lab.conf} y de los ficheros de configuración asociados, renombrando todos los dominios de colisión íntegramente en minúsculas (por ejemplo, modificando \texttt{Cadiz} por \texttt{cadiz}). Tras unificar el formato, los nodos de red compilaron y arrancaron sin incidencias de tipografía.
+    \item \textbf{Problema detectado en la visualización de gráficos de la aplicación de inventariado:} Los gráficos utilizados en el panel de control de la aplicación Verdalia dependen de la librería \texttt{Chart.js}, la cual se carga desde el CDN\footnote{\textbf{CDN (Content Delivery Network)} es una red de servidores distribuidos que permite servir contenido web de forma rápida y eficiente desde diferentes ubicaciones geográficas.} oficial: \texttt{https://cdn.jsdelivr.net/npm/chart.js}. Debido a esta configuración, cuando las máquinas no disponían de conexión a Internet, los gráficos no podían cargarse correctamente, provocando que el panel de estadísticas apareciera vacío.
+    \item \textbf{Solución aplicada:} Se añadió una interfaz de red con acceso a Internet en ambas máquinas virtuales utilizadas durante el desarrollo y despliegue de la aplicación. Gracias a ello, la librería \texttt{Chart.js} pudo descargarse correctamente desde el CDN y los gráficos comenzaron a visualizarse de forma adecuada.
+
+\end{enumerate}
+
+\subsection{Líneas de trabajo futuro}
+Aunque la solución actual cumple con todos los requisitos funcionales del proyecto, se contemplan varias líneas de expansión para transformar a \textit{Verdalia} en una infraestructura de alta disponibilidad y producción real:
+\begin{itemize}
+    \item \textbf{Monitoreo y Alertas Centralizadas:} Integrar herramientas como Prometheus junto con Grafana para monitorizar en tiempo real el estado de los switches, routers, la carga de los servidores y el tráfico de red, alertando automáticamente ante posibles caídas.
+    \item \textbf{Autenticación Centralizada:} Implementar un servidor OpenLDAP para centralizar la gestión de identidades de los empleados de \textit{Verdalia}, permitiendo que el acceso a la app de inventariado y a los equipos de red utilice las mismas credenciales corporativas.
+    \item \textbf{Cifrado de Comunicaciones Externas:} Desplegar túneles VPN (como WireGuard o IPsec) para proteger el tráfico entre las sedes remotas y la sede central a través de Internet, garantizando la confidencialidad de los datos del inventario.
+    \item \textbf{Alta Disponibilidad (HA):} Añadir redundancia tanto a nivel de red como de servicios para garantizar que \textit{Verdalia} siga operativa ante cualquier fallo de hardware.
+    \item \textbf{Eliminación de Dependencias Externas:} Almacenar localmente librerías utilizadas por la aplicación, como \texttt{Chart.js}, evitando depender de servicios CDN externos y garantizando el correcto funcionamiento de los gráficos incluso en entornos sin conexión a Internet.
+\end{itemize}
+
+
+
+%%%%%%%%Bibliografía 
+
+\newpage
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+
+\nocite{*}
+
+\end{document}
